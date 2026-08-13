@@ -1,9 +1,13 @@
 import "./style.css";
+import { animate } from "motion";
 import { generate, moods, type Mood } from "./bank";
+import { bindTilt, reducedMotion } from "./studio";
 
 const textEl = document.querySelector("#card-text")!;
 const moodEl = document.querySelector("#card-mood")!;
 const moodsEl = document.querySelector("#moods")!;
+const card = document.querySelector<HTMLElement>("#card")!;
+const cardFace = document.querySelector<HTMLElement>("#card-face")!;
 let mood: Mood = "any";
 let current = generate(mood);
 
@@ -12,24 +16,35 @@ function render() {
   moodEl.textContent = current.mood === "any" ? "general omen" : current.mood;
 }
 
+async function flipDraw(nextMood: Mood): Promise<void> {
+  if (!reducedMotion()) {
+    await animate(cardFace, { rotateY: [0, 90] }, { duration: 0.16 });
+    mood = nextMood;
+    current = generate(mood);
+    render();
+    await animate(cardFace, { rotateY: [-90, 0] }, { duration: 0.22 });
+    return;
+  }
+  mood = nextMood;
+  current = generate(mood);
+  render();
+}
+
 for (const m of moods) {
   const b = document.createElement("button");
   b.type = "button";
   b.textContent = m === "any" ? "any omen" : m;
   b.className = m === mood ? "on" : "";
   b.onclick = () => {
-    mood = m;
     moodsEl.querySelectorAll("button").forEach((x) => x.classList.remove("on"));
     b.classList.add("on");
-    current = generate(mood);
-    render();
+    void flipDraw(m);
   };
   moodsEl.append(b);
 }
 
 document.querySelector("#draw")!.addEventListener("click", () => {
-  current = generate(mood);
-  render();
+  void flipDraw(mood);
 });
 
 function paintCard(): HTMLCanvasElement {
@@ -87,4 +102,14 @@ document.querySelector("#save")!.addEventListener("click", () => {
   });
 });
 
+function enterCard(): void {
+  if (reducedMotion()) return;
+  const deck = document.querySelector<HTMLElement>("#deck");
+  if (deck) {
+    void animate(deck, { opacity: [0, 1], transform: ["translateY(24px)", "translateY(0px)"] }, { duration: 0.8 });
+  }
+}
+
+bindTilt(card, 12, 22);
+enterCard();
 render();
