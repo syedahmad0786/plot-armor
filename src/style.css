@@ -1,0 +1,148 @@
+:root {
+  --bg: #1a0f14;
+  --card: #2a161d;
+  --gold: #e4c07a;
+  --cream: #f6ead2;
+  --mute: #b79a8a;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #4a2230, transparent),
+    var(--bg);
+  color: var(--cream);
+  font-family: Fraunces, Georgia, serif;
+  text-align: center;
+  padding: 32px 16px 80px;
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' /%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+}
+
+.kicker {
+  font-family: Syne, sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--gold);
+}
+
+h1 {
+  font-size: clamp(40px, 8vw, 72px);
+  margin: 0;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.lede {
+  max-width: 28rem;
+  margin: 8px auto 28px;
+  color: var(--mute);
+}
+
+.moods {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.moods button {
+  font-family: Syne, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
+  background: transparent;
+  color: var(--gold);
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.moods button.on {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+.card {
+  width: min(380px, 92vw);
+  margin: 0 auto;
+  aspect-ratio: 1080 / 1350;
+  background:
+    linear-gradient(180deg, #3a1e27, var(--card));
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, #000);
+  border-radius: 18px;
+  box-shadow: 0 30px 80px #0008, inset 0 0 0 8px color-mix(in srgb, var(--gold) 18%, transparent);
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.card-mood {
+  font-family: Syne, sans-serif;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--gold);
+  margin: 0;
+}
+
+.card-text {
+  font-size: clamp(22px, 4.4vw, 32px);
+  line-height: 1.25;
+  margin: 0;
+}
+
+.card-foot {
+  font-family: Syne, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--mute);
+  margin: 0;
+}
+
+.actions {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.actions button {
+  font-family: Syne, sans-serif;
+  border: 0;
+  background: var(--gold);
+  color: var(--bg);
+  padding: 12px 18px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.actions .ghost {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+
+.webring {
+  position: fixed;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  font-family: Syne, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.webring a { color: var(--mute); text-decoration: none; }
+.webring a:hover { color: var(--gold); }
